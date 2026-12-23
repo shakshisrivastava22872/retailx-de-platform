@@ -22,53 +22,20 @@ End-to-end Data Engineering pipeline, Star Schema Data Warehouse, and interactiv
 | `dim_product.csv` | 1,202 |
 
 
-(Architecture)
+## Architecture
 
-  ┌────────────────────┐
-  │       Source       │ ──► (CSV, JSON)
-  └─────────┬──────────┘
-            ▼
-  ┌────────────────────┐
-  │    Programming     │ ──► Python (Ingestion, Automation)
-  └─────────┬──────────┘
-            ▼
-  ┌────────────────────┐
-  │     Profiling      │ ──► Pandas (null, duplicate)
-  └─────────┬──────────┘
-            ▼
-  ┌────────────────────┐
-  │   Relational DB    │ ──► MySQL 8.0 (store RDB)
-  └─────────┬──────────┘
-            ▼
-  ┌────────────────────┐
-  │   DB Processing    │ ──► SQL Stored Procedures (validation)
-  └─────────┬──────────┘
-            ▼
-  ┌────────────────────┐
-  │     Warehouse      │ ──► Star Schema, MySQL (Dim modelling)
-  └─────────┬──────────┘
-            ▼
-  ┌────────────────────┐
-  │  Historical Track  │ ──► SCD Type 2
-  └─────────┬──────────┘
-            ▼
-  ┌────────────────────┐
-  │ Semi-Structured    │ ──► PySpark
-  │    Data Process    │
-  └─────────┬──────────┘
-            ▼
-  ┌────────────────────┐
-  │   Cloud Storage    │ ──► (S3)
-  └─────────┬──────────┘
-            ▼
-  ┌────────────────────┐
-  │      Metadata      │ ──► Glue Catalog
-  └─────────┬──────────┘
-            ▼
-  ┌─────────────────────────────────────────┐
-  │  Athena, Lambda, Step Functions,        │
-  │  Power BI, CloudWatch                   │
-  └─────────────────────────────────────────┘
+1. **Source:** CSV, JSON
+2. **Programming:** Python (Ingestion, Automation)
+3. **Profiling:** Pandas (null, duplicate checks)
+4. **Relational DB:** MySQL 8.0 (RDB storage)
+5. **DB Processing:** SQL Stored Procedures (validation)
+6. **Warehouse:** Star Schema in MySQL (Dimensional modeling)
+7. **Historical Tracking:** SCD Type 2
+8. **Semi-Structured Data Processing:** PySpark
+9. **Cloud Storage:** Amazon S3
+10. **Metadata:** AWS Glue Catalog
+11. **Analytics, Orchestration & Monitoring:** Amazon Athena, AWS Lambda, AWS Step Functions, Power BI, Amazon CloudWatch
+
 
 ## Dashboard Preview
 ![RetailX Enterprise Sales Dashboard](screenshots/05_dashboard.png)
