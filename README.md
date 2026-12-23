@@ -21,6 +21,55 @@ End-to-end Data Engineering pipeline, Star Schema Data Warehouse, and interactiv
 | `dim_store.csv` | 31 |
 | `dim_product.csv` | 1,202 |
 
+
+(Architecture)
+
+  ┌────────────────────┐
+  │       Source       │ ──► (CSV, JSON)
+  └─────────┬──────────┘
+            ▼
+  ┌────────────────────┐
+  │    Programming     │ ──► Python (Ingestion, Automation)
+  └─────────┬──────────┘
+            ▼
+  ┌────────────────────┐
+  │     Profiling      │ ──► Pandas (null, duplicate)
+  └─────────┬──────────┘
+            ▼
+  ┌────────────────────┐
+  │   Relational DB    │ ──► MySQL 8.0 (store RDB)
+  └─────────┬──────────┘
+            ▼
+  ┌────────────────────┐
+  │   DB Processing    │ ──► SQL Stored Procedures (validation)
+  └─────────┬──────────┘
+            ▼
+  ┌────────────────────┐
+  │     Warehouse      │ ──► Star Schema, MySQL (Dim modelling)
+  └─────────┬──────────┘
+            ▼
+  ┌────────────────────┐
+  │  Historical Track  │ ──► SCD Type 2
+  └─────────┬──────────┘
+            ▼
+  ┌────────────────────┐
+  │ Semi-Structured    │ ──► PySpark
+  │    Data Process    │
+  └─────────┬──────────┘
+            ▼
+  ┌────────────────────┐
+  │   Cloud Storage    │ ──► (S3)
+  └─────────┬──────────┘
+            ▼
+  ┌────────────────────┐
+  │      Metadata      │ ──► Glue Catalog
+  └─────────┬──────────┘
+            ▼
+  ┌─────────────────────────────────────────┐
+  │  Athena, Lambda, Step Functions,        │
+  │  Power BI, CloudWatch                   │
+  └─────────────────────────────────────────┘
+
 ## Dashboard Preview
 ![RetailX Enterprise Sales Dashboard](screenshots/05_dashboard.png)
 
