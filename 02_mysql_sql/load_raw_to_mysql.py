@@ -4,9 +4,9 @@ import pandas as pd
 import mysql.connector
 
 conn = mysql.connector.connect(
-    host="127.0.0.1",
-    user="root",
-    password="sakshi740",
+    host=os.getenv("MYSQL_HOST", "127.0.0.1"),
+    user=os.getenv("MYSQL_USER", "root"),
+    password=os.getenv("MYSQL_PASSWORD", ""),
     database="retailx_dw"
 )
 cursor = conn.cursor()
